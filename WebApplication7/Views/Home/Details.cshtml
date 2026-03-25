@@ -1,0 +1,50 @@
+﻿@model List<WebApplication7.Models.Dossier>
+@{
+    int NumTot = 0;
+}
+
+
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>NAME</th>
+            <th>NUMERO</th>
+            <th>EST IMPORTANT</th>
+           
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (WebApplication7.Models.Dossier Dossier in Model)
+        {
+            <tr>
+                <td>@Dossier.Id</td>
+                <td>@Dossier.Name</td>
+                <td>@Dossier.Numero</td>
+                <td>
+                    @if (Dossier.IsImportant == true)
+                    {
+                        <div class="badge bg-success">Important</div>
+                    }
+                    else
+                    {
+                        <div class="badge bg-danger"> Pas Important</div>
+                    }
+                </td>
+
+               
+                
+                
+               
+            </tr>
+            NumTot += Dossier.Numero;
+        }
+    </tbody>
+    <tfoot>
+        <tr>
+            <th colspan="2">TOTAL NUMERO</th>
+            <th> @NumTot  </th>
+        </tr>
+    </tfoot>
+</table>
